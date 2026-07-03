@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Java Private Server Gacha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎰 Java Private Server Gacha</h1>
+
+    <!-- CASE -->
+    <div class="case">
+        <div id="roulette" class="roulette"></div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+        <button id="spin1">Spin x1</button>
+        <button id="spin5">Spin x5</button>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+
+    <h2>🎉 Hasil Spin</h2>
+
+    <div id="popupItem"></div>
+
+    <button onclick="closePopup()">Tutup</button>
+
+</div>
+
+<!-- SCRIPTS (WAJIB URUT) -->
+<script src="item.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

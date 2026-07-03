@@ -1,0 +1,231 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0e1224;
+    background-image:
+    radial-gradient(circle at top,#2d2a6b,#0e1224 70%);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:1200px;
+    margin:40px auto;
+    text-align:center;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:30px;
+    text-shadow:0 0 15px #7c6bff;
+}
+
+/* =========================
+   CASE AREA
+========================= */
+
+.case{
+    width:1100px;
+    height:220px;
+    margin:auto;
+    background:#171a33;
+    border-radius:18px;
+    border:2px solid #3f4470;
+    overflow:hidden;
+    position:relative;
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.5),
+        inset 0 0 20px rgba(255,255,255,.03);
+}
+
+/* POINTER (tengah hasil) */
+.case::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    width:4px;
+    height:100%;
+    background:#ffd84a;
+    box-shadow:0 0 15px gold;
+    z-index:999;
+}
+
+/* =========================
+   ROULETTE STRIP
+========================= */
+
+.roulette{
+    display:flex;
+    align-items:center;
+    height:100%;
+    transition:transform 5s cubic-bezier(.12,.78,.12,1);
+}
+
+/* =========================
+   ITEM CARD
+========================= */
+
+.item{
+    width:170px;
+    height:180px;
+    margin:0 10px;
+    border-radius:14px;
+    background:#252a52;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    flex-shrink:0;
+    transition:0.25s;
+}
+
+.item:hover{
+    transform:translateY(-6px);
+}
+
+.item img{
+    width:72px;
+    height:72px;
+    image-rendering:pixelated;
+    object-fit:contain;
+}
+
+.item span{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* =========================
+   RARITY EFFECTS
+========================= */
+
+.common{
+    border:2px solid #7b7b7b;
+}
+
+.rare{
+    border:2px solid #4aa3ff;
+    box-shadow:0 0 12px rgba(74,163,255,.4);
+}
+
+.epic{
+    border:2px solid #b05cff;
+    box-shadow:0 0 18px rgba(176,92,255,.5);
+}
+
+.legendary{
+    border:2px solid gold;
+    box-shadow:
+        0 0 15px gold,
+        0 0 35px gold;
+    animation:legendGlow 1s infinite alternate;
+}
+
+@keyframes legendGlow{
+    from{
+        box-shadow:0 0 10px gold,0 0 25px gold;
+    }
+    to{
+        box-shadow:0 0 20px gold,0 0 50px gold;
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+    margin-top:25px;
+}
+
+button{
+    background:#6a4cff;
+    border:none;
+    color:white;
+    padding:14px 35px;
+    margin:0 10px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    background:#8666ff;
+    box-shadow:0 0 20px #6a4cff;
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.popup{
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:#1a1f3a;
+    border:2px solid #6c55ff;
+    border-radius:16px;
+    padding:25px;
+    width:800px;
+    max-width:90%;
+    display:none;
+    z-index:9999;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+.popup.show{
+    display:block;
+}
+
+#popupItem{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:15px;
+}
+
+.popup .item{
+    width:140px;
+    height:160px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1200px){
+    .container{
+        width:95%;
+    }
+
+    .case{
+        width:100%;
+    }
+
+    #popupItem{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
